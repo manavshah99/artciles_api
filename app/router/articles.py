@@ -16,7 +16,7 @@ router = APIRouter(prefix="/articles", tags=["Articles"])
 
 
 @router.post(
-    "/",
+    "/articles/{id}",
     response_model=ArticleResponse,
     status_code=status.HTTP_201_CREATED,
     responses={

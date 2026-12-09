@@ -31,7 +31,11 @@ def create_article(db: Session, article_in: ArticleCreate) -> Article:
             status_code=status.HTTP_409_CONFLICT,
             detail=f"An article with URL '{url_str}' already exists.",
         )
-    return db_article
+
+    finally:
+        db.close()
+        
+    return db_article['id']
 
 
 def get_articles(
